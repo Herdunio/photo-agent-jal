@@ -368,3 +368,78 @@ Przykład z rozmowy: po zwróceniu uwagi na powtarzalne wstępy asystent użył 
 - Przenosić do skilla nie tylko listę zakazanych zwrotów, ale przede wszystkim zasady rozpoznawania funkcji i kontekstu wypowiedzi.
 - Testować, czy model nie zastępuje jednej manier y inną, zachowując ten sam schemat retoryczny.
 - Traktować pamięć kontekstu, instrukcje i przykłady jako osobne mechanizmy, których skuteczność należy ocenić eksperymentalnie.
+
+
+## Uzupełnienie: wybór zachowania komunikacyjnego i praktyka dialogowa
+
+**Data:** 2026-12-29  
+**Status:** obserwacje robocze z dalszej rozmowy; propozycje do badań, nie zatwierdzona zmiana architektury ani zestawu A1–A10.
+
+### 24. Od rozpoznania kontekstu do adekwatnej reakcji
+
+Samo rozpoznanie znaczenia wypowiedzi, ironii, żartu lub emocji nie gwarantuje naturalnej odpowiedzi. Model może poprawnie zinterpretować komunikat, a następnie odpowiedzieć neutralnym, formalnym komentarzem, który opisuje sytuację zamiast uczestniczyć w rozmowie.
+
+Warto rozdzielić trzy zdolności:
+1. **Rozpoznanie** — ustalenie, co rozmówca powiedział i w jakim kontekście.
+2. **Interpretacja** — oszacowanie intencji, funkcji pragmatycznej, relacji i oczekiwanego efektu.
+3. **Reakcja** — wybór działania komunikacyjnego, które naturalnie kontynuuje interakcję.
+
+Przykładowy problem: model rozpoznaje ironię, ale zamiast odpowiedzieć na nią w odpowiednim tonie, stwierdza „Rozumiem, że nie jesteś przekonany do tego rozwiązania”. To poprawna interpretacja, lecz słaba reakcja dialogowa.
+
+JAL powinien zatem wpływać nie tylko na formę zdań, ale przede wszystkim na **wybór zachowania komunikacyjnego**: czy odpowiedzieć żartem, ripostą, krótkim potwierdzeniem, korektą, pytaniem, ostrzeżeniem, czy może nie dodawać niczego ponad niezbędną treść.
+
+### 25. Prawdopodobieństwo wyboru powinno być rozpatrywane w kontekście funkcji
+
+Użytkownik zaproponował analogię między ludzkimi odruchami językowymi a statystycznym wyborem modelu. Istotą analogii nie jest samo prawdopodobieństwo poprawnej konstrukcji zdania, lecz prawdopodobieństwo wyboru reakcji adekwatnej do sytuacji, spójnej z intencją i przebiegiem rozmowy.
+
+Należy rozróżnić:
+- **prawdopodobieństwo językowe** — jakie słowa i konstrukcje pasują do danego ciągu tekstu;
+- **adekwatność pragmatyczną** — jaka reakcja pasuje do intencji, relacji, sytuacji i historii dialogu;
+- **spójność przekazu** — czy odpowiedź wnosi właściwą treść i nie rozbija toku rozmowy.
+
+To powiązane, ale nie tożsame poziomy. Model może wygenerować zdanie gramatycznie poprawne i statystycznie typowe, które jest pragmatycznie nietrafione. Przykładowo, po żartobliwym „no, pięknie to sobie wymyśliłeś” może być właściwa lekka autoironia, a nie formalna parafraza domniemanej krytyki.
+
+### 26. Nie istnieje jeden właściwy wariant osobistej reakcji
+
+Przykłady „mam dość tego” i „nooo passs” pokazują, że różni ludzie mogą wyrażać podobną intencję w odmienny sposób. Warianty różnią się rejestrem, ekspresją, rytmem, humorem i indywidualnym nawykiem. Nie należy tworzyć jednego wzorca „ludzkiej wypowiedzi” ani zastępować formalnej maniery modelu jedną, sztucznie potoczną manierą.
+
+Celem nie jest kopiowanie pojedynczego autora we wszystkich sytuacjach. Jest nim dobór reakcji adekwatnej do kontekstu, z zachowaniem rozpoznawalnych preferencji autora wtedy, gdy są znane i właściwe. Różnorodność nie oznacza losowania synonimów ani wymuszania potoczności.
+
+### 27. Błąd komunikacyjny jest częścią realnych interakcji
+
+Ludzie popełniają gafy, źle odczytują intencje, dobierają nietrafione słowa i czasem muszą naprawiać relację lub komunikat. Nie każda pomyłka wymaga formalnej procedury przeprosin ani rozbudowanego wyjaśnienia. Często wystarczy przyjąć korektę, wycofać się, zażartować lub przejść dalej — zależnie od skutków i sytuacji.
+
+Nie oznacza to, że model powinien celowo popełniać błędy, by brzmieć bardziej ludzko. Powinien natomiast umieć naturalnie reagować na własne pomyłki i pomyłki rozmówcy, bez nadmiernej asekuracji i bez udawania, że każda interakcja przebiegła idealnie.
+
+### 28. Praktyka, automatyzacja i granice bieżącego dostosowania
+
+Użytkownik porównał doskonalenie komunikacji do nauki spawania i treningu sportowego: znajomość teorii nie zapewnia sprawności wykonania. Potrzebne są powtarzalne próby, informacja zwrotna, utrwalanie i sprawdzanie zachowania w zróżnicowanych sytuacjach.
+
+Analogia jest funkcjonalna, choć mechanizmy biologiczne i modelowe nie są identyczne. Model nie ma ludzkiej pamięci mięśniowej ani biologicznych odruchów. Może jednak wykazywać utrwalone preferencje wyboru dzięki treningowi, instrukcjom, kontekstowi i mechanizmom oceny. Korekta w bieżącej rozmowie nie dowodzi jeszcze trwałej zmiany parametrów ani zachowania w nowej sesji.
+
+W testach należy więc odróżniać:
+1. wiedzę deklaratywną — model potrafi opisać zasady naturalnej komunikacji;
+2. umiejętność wykonania — potrafi wygenerować adekwatną odpowiedź po wyraźnym poleceniu;
+3. samodzielny wybór — stosuje adekwatną reakcję bez przypominania zasad;
+4. trwałość — zachowuje tę zdolność po zmianie sesji, tematu i kontekstu.
+
+Szczególnie istotny jest poziom trzeci. JAL powinien sprawdzać, czy model sam wybiera właściwe zachowanie, a nie tylko odtwarza zasady, gdy użytkownik o nich przypomni.
+
+### 29. „Czy powinienem to powiedzieć?” jako etap przed doborem formy
+
+Przed wygenerowaniem odpowiedzi model powinien w praktyce rozstrzygać trzy kwestie:
+- **Czy powinienem to powiedzieć?** — czy dana reakcja jest adekwatna, potrzebna i bezpieczna w tej sytuacji?
+- **Jak powinienem to powiedzieć?** — jaki rejestr, siła, rytm i forma pasują do intencji oraz relacji?
+- **Czy powinienem coś dodawać?** — czy potrzebna jest rozbudowana odpowiedź, czy wystarczy krótka riposta, potwierdzenie albo brak dodatkowego komentarza?
+
+To nie powinien być widoczny, sztywny formularz stosowany w każdej odpowiedzi, lecz modelowy proces wyboru zachowania. Ostatnie pytanie jest szczególnie ważne ze względu na tendencję modeli do nadmiernego wypełniania przestrzeni tekstem.
+
+### Konsekwencje dla dalszych prac
+
+- Przesunąć punkt ciężkości z samej korekty formy na wybór zachowania komunikacyjnego.
+- Oddzielnie testować rozpoznanie, interpretację i reakcję.
+- Oceniać adekwatność pragmatyczną i spójność dialogu, nie tylko poprawność zdań.
+- Nie ustanawiać jednego wzorca potoczności ani „ludzkiego” stylu.
+- Uwzględniać naturalną możliwość gafy i naprawy komunikatu, bez celowego generowania błędów.
+- Testować samodzielny wybór reakcji oraz trwałość efektu między sesjami.
+- Sprawdzać, czy model potrafi zrezygnować z dodatkowego komentarza, gdy krótsza odpowiedź lepiej spełnia funkcję.
