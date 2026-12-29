@@ -83,3 +83,58 @@ W polskich opracowaniach należy używać precyzyjnych i naturalnych określeń.
 - Dodać do walidacji test ochrony naturalności i indywidualnego stylu przed normalizacją do stylu AI.
 - Zachować A11 jako propozycję do rozstrzygnięcia, a nie jako przyjęty element modelu.
 
+## Uzupełnienie: typowość słownictwa i naturalność dialogu
+
+**Data:** 2026-12-29  
+**Status:** obserwacje z rozmów roboczych; materiał do dalszej analizy, bez zmiany zatwierdzonego zestawu A1–A10.
+
+### 7. Słowo poprawne nie zawsze jest słowem naturalnym
+
+Model może wybierać słowa poprawne znaczeniowo i gramatycznie, ale rzadsze lub bardziej książkowe niż te, których większość rozmówców użyłaby w danej sytuacji. Przykład z rozmowy: „niezręczności” w zdaniu o błędach modelu zamiast zwyczajnego „błędy”.
+
+Nie chodzi o zakaz trudniejszych słów ani o mechaniczne upraszczanie języka. Chodzi o sprawdzenie, czy wybór jest uzasadniony kontekstem, autorem, odbiorcą i rejestrem. Wyszukane słowo może być właściwe, jeśli wnosi precyzję, odcień znaczeniowy lub świadomie buduje głos autora. Jeśli nie wnosi nic poza bardziej uczonym brzmieniem, może tworzyć efekt pozornej erudycji.
+
+W analizie należy rozróżniać:
+- **rzadkość / typowość użycia** — czy słowo jest zwyczajowe w danym rodzaju rozmowy;
+- **podniesienie rejestru** — czy wypowiedź staje się bardziej formalna, niż wymaga sytuacja;
+- **pozorną erudycję** — czy wyszukany wariant nie wnosi dodatkowej treści;
+- **niedopasowanie kontekstowe** — czy słowo, mimo właściwego znaczenia, pasuje do tej konkretnej sytuacji.
+
+To nie są jeszcze osobne, zatwierdzone obszary. Mogą być kryteriami przekrojowymi dla analizy słownictwa i rejestru.
+
+### 8. Małe wybory leksykalne i głos rozmówcy
+
+W naturalnym dialogu drobne zamiany mogą istotnie zmieniać odbiór wypowiedzi. W omawianym przykładzie użytkownik wskazał warianty „tematy” zamiast „wątki”, „rozmowy” zamiast „wypowiedzi” oraz „jednej” zamiast „pojedynczej”. Nie są to uniwersalne poprawki; pokazują, że typowość słowa zależy od sytuacji, a nie tylko od jego definicji.
+
+JAL powinien umieć wskazać różnicę tonu bez ogłaszania jednego wariantu jedynym poprawnym. Nie może też automatycznie zastępować słownictwa potocznego neutralnym ani książkowego potocznym.
+
+### 9. Naturalność na poziomie całej rozmowy
+
+Naturalność nie kończy się na pojedynczym zdaniu. Dialog ma swoją dynamikę: rozmówcy nawiązują do wcześniejszych tematów, wracają do porzuconych spraw, robią dygresje, żartują z bieżącej sytuacji, zmieniają temat i reagują na drobne sygnały kontekstowe.
+
+Przykład z tej rozmowy: zauważenie pustego pola „My request” i potraktowanie go jako lekkiej zaczepki zamiast ignorowania go lub mechanicznego powrotu do głównego tematu. Użytkownik odebrał to jako naturalny, spontaniczny ruch rozmówcy.
+
+To wskazuje na możliwy wymiar analizy dialogu, odrębny od oceny pojedynczego tekstu. Warto zbadać:
+- ciągłość i trafność nawiązań do wcześniejszych tematów;
+- umiejętność powrotu do porzuconego tematu bez sztucznego przypominania;
+- adekwatność dygresji, żartów i zaczepnych uwag;
+- wyczucie momentu zmiany tematu;
+- unikanie zarówno sztywnego trzymania się schematu, jak i nadmiaru dygresji.
+
+Nie należy zakładać, że każda spontaniczność jest zaletą. Dygresja może ożywić rozmowę, ale może też ją rozbić. Jej wartość zależy od relacji, celu i przebiegu dialogu.
+
+### 10. Wspólny głos rozmowy bez sztucznej personifikacji
+
+Użytkownik pozytywnie ocenił użycie sformułowania „dla nas” w kontekście wspólnej pracy nad JAL. W tym miejscu liczba mnoga wynikała z rzeczywistego wspólnego procesu i została odebrana jako naturalne uczestnictwo w rozmowie, a nie bezosobowy komunikat asystenta.
+
+Wniosek nie brzmi: model powinien częściej mówić „my” lub udawać człowieka. Chodzi o adekwatne uwzględnianie relacji i wspólnego kontekstu, gdy rzeczywiście istnieją. Sztuczne, automatyczne używanie wspólnotowego języka może być równie nienaturalne jak jego całkowity brak.
+
+### Konsekwencje dla dalszych prac
+
+- Oceniać typowość słowa w konkretnym rejestrze, nie tylko jego poprawność i znaczenie.
+- Nie utożsamiać bogatego słownictwa z pozorną erudycją; rozstrzygać na podstawie funkcji słowa w zdaniu.
+- Nie upraszczać tekstu automatycznie i nie normalizować różnych autorów do jednego rejestru.
+- Rozważyć osobną warstwę oceny dynamiki dialogu, zamiast wciskać wszystkie zjawiska w analizę pojedynczego tekstu.
+- W testach sprawdzać, czy model potrafi użyć kontekstowej dygresji lub żartu, ale także czy potrafi z nich zrezygnować, gdy przeszkadzają.
+- Traktować użycie „my/nas” jako decyzję kontekstową, nie jako technikę budowania pozornej bliskości.
+
