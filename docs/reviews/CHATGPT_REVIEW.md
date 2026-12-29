@@ -192,3 +192,54 @@ W analizie należy więc uwzględniać:
 - Uwzględniać eufemizmy, aluzje, gry słowne i humor wynikający z celowego przekształcenia znanego zwrotu.
 - Badać drobne łączniki i konstrukcje przejściowe, ponieważ to one często decydują o naturalności rytmu wypowiedzi.
 - W testach porównywać nie tylko parafrazy o podobnym znaczeniu, ale też ich różny efekt pragmatyczny i naturalność w konkretnym kontekście.
+
+
+## Uzupełnienie: dostępność językowa i statystyczna „półka pod ręką”
+
+**Data:** 2026-12-29  
+**Status:** hipoteza robocza wynikająca z rozmowy; propozycja kierunku badawczego, nie decyzja architektoniczna ani zatwierdzona zmiana A1–A10.
+
+### 14. Częstotliwość użycia jako przybliżenie spontanicznej dostępności wyrażeń
+
+Użytkownik zaproponował intuicyjny model badania: zestawić słowo bazowe, np. „dobrze”, z jego możliwymi zamiennikami — „super”, „git”, „rewelacyjnie”, „OK” — a następnie analizować, jak często poszczególne warianty pojawiają się w bardzo dużej liczbie rzeczywistych wypowiedzi. Taki rozkład mógłby przybliżać to, które słowa i konstrukcje są najłatwiej dostępne w codziennej komunikacji, czyli co rozmówcy mają „pod ręką”.
+
+To cenna intuicja, ale surowa liczba wystąpień nie wystarczy. „Dobrze”, „git” i „rewelacyjnie” nie są zamiennikami w każdym kontekście. Różnią się znaczeniem, funkcją, emocjonalnością, rejestrem i typem sytuacji. Globalny ranking częstotliwości mógłby więc pomylić popularność słowa z jego naturalnością w konkretnej wypowiedzi.
+
+Analiza powinna uwzględniać co najmniej:
+- **kontekst użycia** — odpowiedź na pytanie, ocena zdjęcia, reakcja na wiadomość, opis doświadczenia, ironia itd.;
+- **rejestr i kanał** — rozmowa prywatna, komentarz internetowy, podcast, wywiad, książka, tekst redagowany;
+- **funkcję pragmatyczną** — potwierdzenie, pochwała, uspokojenie, ironia, entuzjazm, zamknięcie tematu;
+- **odmianę i wariant języka** — środowisko, grupa wiekowa, region i inne cechy mogące wpływać na wybór;
+- **czas** — słownictwo i popularność wyrażeń zmieniają się, a dane historyczne mogą nie odzwierciedlać aktualnego użycia.
+
+W praktyce nie należy więc pytać wyłącznie „ile razy wystąpiło słowo X?”, lecz raczej: „jakie wyrażenia ludzie wybierają w podobnej sytuacji, w tym samym rejestrze i z podobną intencją — oraz które z nich są typowym, spontanicznym wyborem?”.
+
+### 15. Źródła języka powinny reprezentować różne drogi
+
+Książki, teksty literackie, telewizja, podcasty, wywiady, fora, komentarze i prywatne rozmowy nie są wymiennymi zbiorami danych. Każde źródło pokazuje inny sposób używania języka:
+- literatura może dostarczać bogactwa leksykalnego, nietypowych konstrukcji, metafor i świadomej gry słownej;
+- telewizja, wywiady i podcasty pokazują język mówiony, choć często częściowo przygotowany, moderowany lub redagowany;
+- fora, grupy i komentarze pokazują różne odmiany języka pisanego w interakcji, w tym skróty, emocje, slang i reakcje sytuacyjne;
+- rozmowy prywatne mogą być bliższe spontanicznej komunikacji, ale ich pozyskanie i wykorzystanie wiąże się z istotnymi ograniczeniami prywatności i zgody.
+
+Nie należy traktować żadnego z tych źródeł jako jedynego wzorca. Literatura może uczyć słownej ekwilibrystyki, ale nie musi odzwierciedlać tego, co rozmówca wybierze spontanicznie w zwykłej rozmowie. Z kolei język komentarzy internetowych nie jest uniwersalnym wzorcem dla wszystkich sytuacji.
+
+### 16. Znajomość wyrazu a gotowość do jego użycia
+
+Model może znać wiele synonimów i idiomów, ale nadal wybierać w generowaniu te konstrukcje, które dominują w jego wyuczonych wzorcach. Samo poszerzenie słownika nie gwarantuje, że zacznie spontanicznie używać wyrażeń typowych dla danego środowiska lub sytuacji.
+
+Warto zatem rozdzielić trzy zdolności:
+1. rozpoznanie znaczenia i funkcji wyrażenia;
+2. wskazanie, w jakich sytuacjach i rejestrach ludzie go używają;
+3. samodzielny wybór tego wyrażenia podczas tworzenia wypowiedzi, gdy rzeczywiście pasuje do kontekstu.
+
+Dopiero trzecia zdolność odpowiada metaforze „półki pod ręką”. To nie jest po prostu lista znanych synonimów, lecz kontekstowy rozkład preferowanych wyborów.
+
+### Konsekwencje i możliwy zakres badań
+
+- Nie zakładać, że JAL wymaga trenowania własnego modelu na milionach wypowiedzi. To byłby kosztowny i odrębny projekt badawczy, a nie warunek rozpoczęcia prac nad JAL.
+- Na początek można badać małe, dobrze opisane próbki i istniejące korpusy, porównując warianty w konkretnych sytuacjach komunikacyjnych.
+- Oddzielać częstotliwość globalną od częstotliwości warunkowej: użycia danego wyrażenia w określonym rejestrze, kontekście i funkcji.
+- Sprawdzać nie tylko, czy model rozpoznaje naturalny wariant, lecz także czy sam wybiera go bez specjalnego polecenia.
+- Zachować różnorodność źródeł; nie zastępować autostrady jedną „uliczną” drogą. Celem jest umiejętność wyboru właściwej drogi do sytuacji.
+- Przed użyciem korpusów lub nagrań wziąć pod uwagę licencje, prawa autorskie, warunki dostępu, prywatność i możliwość komercyjnego wykorzystania.
