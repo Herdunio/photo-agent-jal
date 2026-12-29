@@ -322,3 +322,29 @@ Nie należy zatem mierzyć naturalności samą liczbą różnych słów ani trak
 - Rozróżniać ocenę, sprzeciw, niedowierzanie, ostrzeżenie, żart i zaczepkę, nawet jeśli odnoszą się do tego samego pomysłu.
 - Dopuszczać powtórzenia, gdy są naturalne i uzasadnione.
 - Sprawdzać, czy forma reakcji odpowiada rzeczywistej sytuacji, relacji i sile komunikatu.
+
+
+## Uzupełnienie: JAL jako warstwa sterowania zachowaniem modelu
+
+**Data:** 2026-12-29  
+**Status:** hipoteza koncepcyjna do dalszego projektowania; nie jest decyzją architektoniczną PA ani zatwierdzoną zmianą A1–A10.
+
+### 22. JAL nie musi być osobnym modelem językowym
+
+Celem prac może być wypracowanie warstwy zachowania — skilla, modułu instrukcji lub usługi wspierającej model wykorzystywany przez Photo-Agent — która poprawi naturalność jego komunikacji. Nie oznacza to automatycznie trenowania własnego modelu ani budowania od podstaw nowego systemu językowego.
+
+Należy rozdzielić:
+- **kompetencje bazowego modelu** — wiedzę językową i zdolności nabyte podczas treningu;
+- **kontekst i wiedzę dostarczaną przez JAL** — zasady, przykłady, profile komunikacyjne i materiały referencyjne;
+- **sterowanie zachowaniem** — instrukcje określające, jak dobierać rejestr, reagować, rozpoznawać niejednoznaczność i unikać automatycznych manier;
+- **ocenę wyniku** — sprawdzanie, czy odpowiedź spełnia założenia JAL i nie traci naturalności przez nadmierne podporządkowanie się regułom.
+
+Skill lub warstwa instrukcji może ukierunkować wykorzystanie istniejących zdolności modelu, ale nie gwarantuje, że model będzie potrafił wykonać zadanie przekraczające jego kompetencje. Różne modele mogą też inaczej reagować na te same instrukcje i przykłady. Dlatego nie należy zakładać, że rozwiązanie sprawdzone na jednym modelu zadziała identycznie na innym.
+
+### Konsekwencje dla dalszych prac
+
+- Projektować JAL początkowo jako możliwie niezależną od konkretnego modelu warstwę zasad i oceny.
+- Oddzielić materiał referencyjny od instrukcji sterujących zachowaniem.
+- Testować ten sam zestaw zadań na różnych modelach, zamiast zakładać uniwersalną skuteczność skilla.
+- Mierzyć nie tylko zgodność z instrukcjami, ale też naturalność, adekwatność kontekstową i odporność na powrót do manier modelu.
+- Nie podejmować decyzji o fine-tuningu ani własnym treningu przed sprawdzeniem, ile można osiągnąć przez instrukcje, kontekst i ewaluację.
