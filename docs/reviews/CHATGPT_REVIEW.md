@@ -348,3 +348,23 @@ Skill lub warstwa instrukcji może ukierunkować wykorzystanie istniejących zdo
 - Testować ten sam zestaw zadań na różnych modelach, zamiast zakładać uniwersalną skuteczność skilla.
 - Mierzyć nie tylko zgodność z instrukcjami, ale też naturalność, adekwatność kontekstową i odporność na powrót do manier modelu.
 - Nie podejmować decyzji o fine-tuningu ani własnym treningu przed sprawdzeniem, ile można osiągnąć przez instrukcje, kontekst i ewaluację.
+
+
+## Uzupełnienie: trwałość zachowań między sesjami
+
+**Data:** 2026-12-29  
+**Status:** obserwacja robocza do dalszego projektowania JAL; bez zmiany zatwierdzonego zestawu A1–A10.
+
+### 23. Jednorazowa korekta nie oznacza trwałej zmiany nawyku
+
+W toku rozmowy model może przyjąć uwagę użytkownika i zmienić sposób formułowania kolejnych odpowiedzi. Nie oznacza to jednak, że zmiana automatycznie utrzyma się w innej rozmowie, sesji lub przy innym modelu. Dostępny kontekst może być częściowy, a pamięć lub instrukcje trwałe nie są równoważne pełnej historii interakcji ani wyuczeniu nowego nawyku.
+
+Przykład z rozmowy: po zwróceniu uwagi na powtarzalne wstępy asystent użył dwóch różnych konstrukcji — „Natomiast jest jeszcze jedna sprawa” i „Ale jest ograniczenie” — które nadal pełniły bardzo podobną funkcję retoryczną. Zmieniło się brzmienie, ale nie całkowicie sposób organizowania wypowiedzi. To pokazuje, że lokalne dostosowanie może być powierzchowne.
+
+### Konsekwencje dla dalszych prac
+
+- Odróżniać dostosowanie w bieżącym kontekście od trwałej zmiany zachowania.
+- Sprawdzać utrzymanie efektu po zmianie sesji, tematu i modelu.
+- Przenosić do skilla nie tylko listę zakazanych zwrotów, ale przede wszystkim zasady rozpoznawania funkcji i kontekstu wypowiedzi.
+- Testować, czy model nie zastępuje jednej manier y inną, zachowując ten sam schemat retoryczny.
+- Traktować pamięć kontekstu, instrukcje i przykłady jako osobne mechanizmy, których skuteczność należy ocenić eksperymentalnie.
