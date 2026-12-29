@@ -138,3 +138,57 @@ Wniosek nie brzmi: model powinien częściej mówić „my” lub udawać człow
 - W testach sprawdzać, czy model potrafi użyć kontekstowej dygresji lub żartu, ale także czy potrafi z nich zrezygnować, gdy przeszkadzają.
 - Traktować użycie „my/nas” jako decyzję kontekstową, nie jako technikę budowania pozornej bliskości.
 
+
+
+## Uzupełnienie: idiomatyka, gra słów i pragmatyczna siła wypowiedzi
+
+**Data:** 2026-12-29  
+**Status:** obserwacje i hipotezy do dalszej analizy; bez zmiany zatwierdzonego zestawu A1–A10.
+
+### 11. Znaczenie zwrotu nie zawsze wynika ze znaczenia jego składników
+
+Polszczyzna potoczna obfituje w idiomy, frazeologizmy, skróty kulturowe, metafory, gry słów i wyrażenia slangowe. Przykłady z rozmowy:
+
+- „czacha mi dymi”;
+- „od czapy”;
+- „z dupy pomysł”;
+- „pomysł, że bania mała”.
+
+Ich sensu i funkcji nie da się wiarygodnie odczytać wyłącznie przez analizę słownikowego znaczenia poszczególnych wyrazów. Trzeba rozpoznać utrwalony zwrot, jego konwencjonalne znaczenie, rejestr, emocjonalny ładunek i sytuację użycia. Część wyrażeń jest metaforyczna, część środowiskowa lub slangowa, a część działa dzięki przesadzie, rytmowi albo zaskakującemu zestawieniu słów.
+
+Samo rozpoznanie frazeologizmu również nie wystarczy. Ten sam zwrot może być żartobliwy, krytyczny, pogardliwy albo pełnić funkcję budowania wspólnoty — zależnie od kontekstu i relacji rozmówców.
+
+### 12. Ekwiwalencja pragmatyczna: podobna intencja, inny efekt
+
+Przykład użytkownika pokazuje kilka sposobów wyrażenia żądania, by ktoś przestał przeszkadzać:
+
+- „Idź sobie, weź daj mi już spokój” — bezpośrednio, ale nadal stosunkowo łagodnie i bez wulgaryzmu.
+- „Odpierdol się” — mocny, wulgarny komunikat; może wyrażać silną irytację, przekroczenie granicy albo determinację.
+- „Weź Ty się wreszcie ode mnie odstosunkuj” — pozornie łagodniejsza forma, bez bezpośredniej impertynencji, ale z czytelnym i celowo omówionym wulgarnym ekwiwalentem. Jej komizm i zaskoczenie mogą sprawić, że zadziała mocniej niż dosłowna obelga.
+
+Nie są to po prostu trzy synonimy. Realizują zbliżony akt komunikacyjny, ale różnią się stopniem agresji, dosłownością, grzecznością powierzchniową, humorem, dystansem i przewidywanym efektem u odbiorcy. Wariant „odstosunkuj” pokazuje też, że polszczyzna potrafi tworzyć czytelne eufemizmy i gry słowne przez świadome przekształcenie znanej konstrukcji.
+
+JAL powinien zatem analizować nie tylko znaczenie zdania, lecz także jego **funkcję pragmatyczną**: co mówiący robi za pomocą wypowiedzi, jaki efekt chce wywołać i jakie środki wybiera, by go osiągnąć. Nie wolno sprowadzać tego do prostej skali „grzeczne–niegrzeczne” ani do automatycznego wykrywania wulgaryzmów.
+
+### 13. Łączniki i małe zwroty jako naturalny wybór, nie ozdobnik
+
+Użytkownik wskazał własne sformułowanie „ale równie dobrze” i skontrastował je z typową dla modeli konstrukcją w rodzaju „innym alternatywnym sformułowaniem może być…”.
+
+To ważny przykład na poziomie mikroredakcyjnym. „Ale równie dobrze” jest krótkim, zwyczajnym łącznikiem, który w tym kontekście płynnie rozwija myśl i nie odciąga uwagi od treści. Konstrukcja „innym alternatywnym sformułowaniem może być…” jest bardziej metajęzykowa, cięższa i brzmi jak komentarz redaktora lub generatora propozycji, a nie naturalna kontynuacja wypowiedzi.
+
+Nie chodzi o to, że druga konstrukcja jest zawsze błędna. Może być uzasadniona w formalnej analizie wariantów. Problem pojawia się wtedy, gdy model wybiera ją automatycznie, choć sytuacja wymaga zwykłego łącznika. Takie drobne wybory kumulują się i tworzą rozpoznawalny, „modelowy” sposób mówienia.
+
+W analizie należy więc uwzględniać:
+- typowość łączników i zwrotów przejściowych w danym rejestrze;
+- ciężar metajęzykowy konstrukcji;
+- płynność przejścia między myślami;
+- to, czy sformułowanie wnosi potrzebną precyzję, czy tylko niepotrzebnie rozbudowuje wypowiedź.
+
+### Konsekwencje dla dalszych prac
+
+- Rozpoznawanie idiomów i zwrotów potocznych musi uwzględniać znaczenie całej konstrukcji, a nie tylko sumę znaczeń słów.
+- Analiza powinna obejmować funkcję pragmatyczną, intencję, relację rozmówców i przewidywany efekt wypowiedzi.
+- Nie klasyfikować wulgaryzmu jako automatycznej wady; rozpoznawać jego funkcję, siłę i adekwatność sytuacyjną.
+- Uwzględniać eufemizmy, aluzje, gry słowne i humor wynikający z celowego przekształcenia znanego zwrotu.
+- Badać drobne łączniki i konstrukcje przejściowe, ponieważ to one często decydują o naturalności rytmu wypowiedzi.
+- W testach porównywać nie tylko parafrazy o podobnym znaczeniu, ale też ich różny efekt pragmatyczny i naturalność w konkretnym kontekście.
