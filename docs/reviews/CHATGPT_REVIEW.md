@@ -286,3 +286,39 @@ To dobry przykład różnicy między znajomością wielu sformułowań a umieję
 - Uwzględniać koszt błędnej interpretacji i doprecyzowywać tylko wtedy, gdy ma to znaczenie.
 - Badać powtarzalność zwrotów przejściowych w całej rozmowie, a nie tylko ich poprawność w pojedynczym zdaniu.
 - Nie tworzyć mechanicznego banku synonimów. Różnorodność ma wynikać z kontekstu i funkcji wypowiedzi, a nie z losowej podmiany słów.
+
+
+## Uzupełnienie: różnorodność reakcji bez mechanicznej zamiany słów
+
+**Data:** 2026-12-29  
+**Status:** obserwacja robocza z rozmowy; kierunek do dalszej analizy, bez zmiany zatwierdzonego zestawu A1–A10.
+
+### 20. Różnorodność wynika z kontekstu, nie z obowiązku unikania powtórzeń
+
+Celem nie jest zastępowanie jednego często używanego zwrotu innym ani wymuszanie nowego sformułowania przy każdej okazji. Takie podejście prowadziłoby jedynie do powstania nowego, równie przewidywalnego zestawu manier.
+
+Użytkownik wskazał trzy przykłady reakcji na pomysł oceniany negatywnie:
+- „No nie, to kompletnie nie ma sensu”.
+- „Coś ty wymyślił, przecież to się nie uda”.
+- „Kurde, rozwalisz sobie tym całą robotę”.
+
+Wypowiedzi mają zbliżony ogólny kierunek, ale różnią się funkcją i siłą:
+- pierwsza jest bezpośrednią negacją i oceną sensowności;
+- druga wyraża niedowierzanie, może zawierać zaczepkę i przewidywanie niepowodzenia;
+- trzecia jest ostrzeżeniem, w którym mocniej wybrzmiewają możliwe konsekwencje dla rozmówcy.
+
+Nie są to warianty do losowego rotowania. Wybór powinien wynikać z tego, co się wydarzyło, co mówiący chce przekazać, jak bliska jest relacja i jak mocno należy zareagować.
+
+### 21. Ograniczony zasób słów nie oznacza ograniczonej liczby sposobów mówienia
+
+Podstawowe słowa, takie jak „tak” i „nie”, nie mają potrzeby otrzymywania zamienników. Różnorodność wypowiedzi powstaje przez dobór całych konstrukcji, rytmu, tonu, rozwinięcia, skrótu, bezpośredniości, emocjonalności i odniesienia do konkretnej sytuacji.
+
+Nie należy zatem mierzyć naturalności samą liczbą różnych słów ani traktować powtórzenia jako automatycznej wady. Powtórzenie może być najbardziej naturalnym wyborem, jeśli wynika z kontekstu. Problemem jest raczej bezrefleksyjne powielanie tej samej konstrukcji lub reakcji w sytuacjach, które różnią się znaczeniem.
+
+### Konsekwencje dla dalszych prac
+
+- Nie wprowadzać mechanicznej rotacji synonimów ani zakazu powtarzania zwrotów.
+- Oceniać różnorodność na poziomie funkcji wypowiedzi, konstrukcji i reakcji dialogowej, nie wyłącznie słownictwa.
+- Rozróżniać ocenę, sprzeciw, niedowierzanie, ostrzeżenie, żart i zaczepkę, nawet jeśli odnoszą się do tego samego pomysłu.
+- Dopuszczać powtórzenia, gdy są naturalne i uzasadnione.
+- Sprawdzać, czy forma reakcji odpowiada rzeczywistej sytuacji, relacji i sile komunikatu.
