@@ -243,3 +243,46 @@ Dopiero trzecia zdolność odpowiada metaforze „półki pod ręką”. To nie 
 - Sprawdzać nie tylko, czy model rozpoznaje naturalny wariant, lecz także czy sam wybiera go bez specjalnego polecenia.
 - Zachować różnorodność źródeł; nie zastępować autostrady jedną „uliczną” drogą. Celem jest umiejętność wyboru właściwej drogi do sytuacji.
 - Przed użyciem korpusów lub nagrań wziąć pod uwagę licencje, prawa autorskie, warunki dostępu, prywatność i możliwość komercyjnego wykorzystania.
+
+
+## Uzupełnienie: emocje, intencje i ograniczenia komunikacji tekstowej
+
+**Data:** 2026-12-29  
+**Status:** obserwacja robocza z rozmowy; kierunek do dalszej analizy, bez zmiany zatwierdzonego zestawu A1–A10.
+
+### 17. Tekst nie przenosi całej informacji emocjonalnej
+
+W bezpośredniej rozmowie odbiorca interpretuje wypowiedź nie tylko przez słowa, ale również przez mimikę, gesty, tembr i natężenie głosu, tempo mówienia, pauzy, zawahania oraz kontekst relacji. Komunikacja tekstowa — czat, komunikator, e-mail czy SMS — usuwa lub ogranicza znaczną część tych sygnałów.
+
+W konsekwencji ta sama treść może zostać odebrana na różne sposoby. Krótka odpowiedź może oznaczać pośpiech, irytację, zmęczenie, obojętność albo po prostu zwyczajowy styl pisania danej osoby. Odbiorca nie ma wystarczających danych, by bezpiecznie rozstrzygnąć, która interpretacja jest prawdziwa. Nieporozumienia mogą pojawiać się nawet w sprawach pozornie błahych, a ich skutki bywają poważne, gdy rozmowa dotyczy istotnych decyzji lub relacji.
+
+Emotikony i emoji dodają wskazówki, ale nie rozwiązują problemu. Są kolejnym elementem komunikatu, którego znaczenie również zależy od nadawcy, odbiorcy, środowiska i kontekstu. Nie stanowią wiarygodnego pomiaru emocji ani jednoznacznego kodu intencji.
+
+### 18. Model powinien zarządzać niepewnością interpretacji
+
+AI analizujące tekst nie ma bezpośredniego dostępu do większości sygnałów obecnych w rozmowie twarzą w twarz. Może formułować hipotezy o tonie lub intencji, ale nie powinno przedstawiać ich jako pewnego odczytu stanu emocjonalnego rozmówcy.
+
+Przydatne zachowania:
+- rozróżnianie tego, co wynika wprost ze słów, od tego, co jest jedynie interpretacją;
+- uwzględnianie kilku możliwych odczytań krótkich lub niejednoznacznych komunikatów;
+- unikanie przypisywania emocji na podstawie pojedynczego znaku interpunkcyjnego, emoji lub lakonicznej odpowiedzi;
+- zadanie krótkiego pytania doprecyzowującego, gdy stawka rozmowy jest wysoka, a możliwe interpretacje istotnie się różnią;
+- korzystanie z historii relacji i wcześniejszego stylu rozmówcy tylko wtedy, gdy są dostępne i adekwatne, bez traktowania ich jako nieomylnego profilu.
+
+Celem nie jest ciągłe dopytywanie o nastrój. Nadmierne pytania same mogą stać się nienaturalne i obciążające. Chodzi o rozpoznanie sytuacji, w których koszt błędnego odczytania intencji jest większy niż koszt doprecyzowania.
+
+### 19. Powtarzalne zwroty asystenta jako statystyczny nawyk językowy
+
+Użytkownik wskazał powtarzające się konstrukcje używane przez asystenta, m.in. „i tu dotknąłeś”, „i jeszcze jedna rzecz” oraz „ale jest jeden istotny szczegół”. Nawet jeśli każda z nich osobno jest poprawna, ich częste powtarzanie tworzy przewidywalny, irytujący rytm i ujawnia ograniczony zestaw automatycznie wybieranych przejść.
+
+Naturalniejsze warianty zależą od kontekstu i mogą być prostsze: „no to jeszcze…”, „no dobrze, ale…”, „jest tu mały szczegół”, „a swoją drogą…”, albo brak wstępu i przejście od razu do treści. Nie należy jednak zastępować jednego szablonu innym ani budować stałej listy zamienników używanej mechanicznie.
+
+To dobry przykład różnicy między znajomością wielu sformułowań a umiejętnością różnicowania ich użycia. Analiza powinna obejmować częstotliwość powtarzania charakterystycznych zwrotów przez tego samego autora lub model, ich rozmieszczenie w dialogu oraz to, czy pełnią rzeczywistą funkcję, czy są tylko automatycznym wypełniaczem przejścia.
+
+### Konsekwencje dla dalszych prac
+
+- Oddzielać treść dosłowną od hipotez o emocjach i intencji.
+- Traktować emoji, interpunkcję i długość komunikatu jako niepełne wskazówki, nie dowody.
+- Uwzględniać koszt błędnej interpretacji i doprecyzowywać tylko wtedy, gdy ma to znaczenie.
+- Badać powtarzalność zwrotów przejściowych w całej rozmowie, a nie tylko ich poprawność w pojedynczym zdaniu.
+- Nie tworzyć mechanicznego banku synonimów. Różnorodność ma wynikać z kontekstu i funkcji wypowiedzi, a nie z losowej podmiany słów.
