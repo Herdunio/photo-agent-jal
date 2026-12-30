@@ -226,3 +226,383 @@ Sprawdzone 2026-12-29, część w kopiach zapisanych wcześniej przez wyszukiwar
 - Licencje narzędzi: odnośniki w punkcie 4. Licencja Morfeusza i słownika pochodzi z funkcji `dict_copyright()` pakietu 1.99.16.
 
 Opinie i oceny ryzyka bez odnośnika są moimi wnioskami, a nie ustaleniami naukowymi.
+
+---
+
+## Raport 2 — uzupełnienie po pytaniach właściciela
+
+- **Data:** 2026-12-29
+- **Model:** Claude Opus 5.6 (Anthropic)
+- **Podstawa:** komentarz właściciela do PR #1 w tym repozytorium.
+- **Zakres:** osiem zadań uzupełniających. Raportu 1 nie zmieniałem. Tam, gdzie się różnią, obowiązuje Raport 2.
+- **Niezależność:** pierwszy raport Perplexity jest już w repozytorium. Nie korzystałem z jego treści, żeby zestawienie obu recenzji miało sens.
+
+**Oznaczenia:**
+
+- **[FAKT]** — sprawdzone w źródle, pakiecie albo dokumencie;
+- **[PRÓBA]** — wynik mojej małej próby, ważny tylko dla zbadanych tekstów;
+- **[INTERPRETACJA]** — mój wniosek, z którym można się nie zgodzić;
+- **[PROPOZYCJA]** — wymaga decyzji właściciela.
+
+### 0. Co poprawiam w Raporcie 1
+
+1. **Podział na „program” i „AI” był zbyt stanowczy.** Zastępuje go tabela w punkcie 1.
+2. **Trzy trafienia „poza cudzysłowem” też są fałszywe.** Wszystkie pochodzą z jednego zdania w dokumencie 02, które przed takimi słowami ostrzega. W dokumentach JAL żadne z 15 trafień nie było więc szablonowym użyciem zwrotu.
+3. **Wycofuję granicę 2000 słów i przeliczenie na 20–40 postów.** Pochodziły z badań nad innym zadaniem (punkt 4).
+4. **Ocena licencji Stanzy opierała się tylko na licencji danych.** To za mało (punkt 3).
+5. **O GPL napisałem zbyt krótko.** `BIBLIOTEKI.md` nie wpuszcza GPL do PA, ale `ARCHITEKTURA_DOSTEPU_I_LICENCJI.md` §8 dopuszcza działanie takich zależności jako osobnych, niezależnych procesów. Czy to rozwiązanie wystarczy dla JAL, wymaga weryfikacji prawnej.
+6. **Wspólny dodatek dla PA i Agenta-SM to hipoteza,** a nie wynik recenzji technicznej (punkt 5).
+
+### 1. Fakty, interpretacje i propozycje
+
+#### 1.1. Dziesięć obszarów
+
+Cała tabela to **[INTERPRETACJA]**. Podział opisuje, co dana metoda może wnieść, a nie stałą właściwość obszaru.
+
+| Obszar | Co można policzyć | Co wymaga oceny znaczenia lub kontekstu |
+|---|---|---|
+| A1 | powtórzone początki, rozrzut długości zdań | czy powtórzenie jest celowe |
+| A2 | wystąpienia zwrotów z listy | czy zwrot jest cytatem, terminem, czy pustym wypełniaczem |
+| A3 | występowanie konstrukcji kontrastu | czy różnica jest prawdziwa; bez tej oceny nie ma uwagi |
+| A4 | liczba elementów w wyliczeniu | czy trzy elementy wynikają z treści |
+| A5 | długości akapitów, układ nagłówków | czy gatunek wymaga regularności |
+| A6 | prawie nic; najwyżej słowa zapowiadające wniosek | czy wniosek ma podstawę w tekście |
+| A7 | słowa wartościujące, część rzeczowników abstrakcyjnych | czy określenie ma uzasadnienie w tekście |
+| A8 | liczby, daty, nazwy własne | czy czytelnik potrzebuje tu konkretu |
+| A9 | formuły z listy i ich miejsce w tekście | czy formuła pełni funkcję w danym gatunku |
+| A10 | różnice cech między tekstem a próbkami | czy próbki są porównywalne, a zmiana celowa |
+
+W każdym obszarze licznik najwyżej wskazuje miejsce do sprawdzenia. **Sam nie rozstrzyga jakości w żadnym z nich.** Oceniać może człowiek albo AI, ale trafność oceny AI trzeba dopiero zmierzyć.
+
+#### 1.2. Status głównych twierdzeń z Raportu 1
+
+| Twierdzenie | Status |
+|---|---|
+| Biblia kierunku przypisuje przygotowanie postów Agentowi-SM (§1, §10) | [FAKT] |
+| JAL nie należy do rdzenia PA | [INTERPRETACJA] na podstawie §13 i §15 |
+| JAL jako dodatek, domyślnie wyłączony | [PROPOZYCJA] |
+| 12 z 15 trafień w dokumentach JAL było w cudzysłowie | [PRÓBA] |
+| Oceny ryzyka fałszywych alarmów w tabeli sygnałów | [INTERPRETACJA], bez pomiaru |
+| Zbiór testowy według pochodzenia nie mierzy celu JAL | [INTERPRETACJA] |
+| Format wejścia i wyjścia, kolejność pracy | [PROPOZYCJA] |
+| Prototyp od A1, A2 i A9 | [PROPOZYCJA] |
+
+### 2. Próba techniczna — dokładny opis
+
+#### 2.1. Materiał
+
+**[FAKT]** Cztery teksty w tych wersjach:
+
+- JAL: `docs/01`–`08`, commit `743a064`;
+- Biblia: `photo-agent/docs/DIRECTION_BIBLE.md`, commit `6b23f4e`;
+- Procedury: `photo-agent/docs/KNOWLEDGE_BASE/PROCEDURY_PA.md`, ten sam commit;
+- Umowa: `photo-agent-protection/docs/KLIENT_PUNKTY_DO_UMOWY.md`, commit `084b92f`.
+
+> **Ograniczenie:** cztery dokumenty techniczne jednego projektu **nie pozwalają wnioskować o zachowaniu JAL na postach, artykułach ani tekstach użytkowych**. Z wyników nie wyprowadzam żadnych progów.
+
+#### 2.2. Reguły
+
+| Element | Reguła |
+|---|---|
+| Nagłówki i tabele | Pomijane są wiersze zaczynające się od `#` lub `\|`. |
+| Bloki kodu | Pomijane w całości (między potrójnymi znakami `` ` ``). |
+| Listy | Znak punktu lub numer jest usuwany. Treść zostaje, a każdy punkt jest osobnym wierszem. |
+| Formatowanie | Usuwane są `*`, `` ` `` i `_`. Z linku zostaje jego tekst. |
+| Słowo (długości i liczba słów) | Ciąg liter, cyfr lub podkreśleń: `\w+`. |
+| Słowo (Morfeusz) | Ciąg samych liter: `[^\W\d_]+`. |
+| Zdanie | Fragment między końcami wierszy albo po znaku `.`, `!` lub `?` i odstępie, jeśli ma co najmniej 2 słowa. |
+| Cudzysłów | Tekst między `„` i `”` albo między dwoma znakami `"`. Pary `“ ”` i pojedyncze cudzysłowy nie są wykrywane. |
+| Zwrot szablonowy | Dowolne wystąpienie, bez względu na wielkość liter, jednego z 12 ciągów: „warto podkreślić”, „kluczow”, „kompleksow”, „niezwykle”, „innowacyjn”, „przełomow”, „podsumowując”, „w dzisiejszym świecie”, „wyjątkow”, „odgrywa”, „świadectwo”, „dynamiczn”. Listę ułożyłem sam, głównie z przykładów w dokumentach JAL. |
+| Wyliczenie | Pojedyncze słowa: `słowo, słowo i słowo`, także z „oraz”, „lub”, „albo”, „ani”. Osobno liczone są ciągi z co najmniej czterema słowami i odejmowane od pierwszego wyniku. |
+| Kontrast | Trzy wzorce: „nie tylko … ale/lecz”; „to nie …, lecz/to/a/ale”; „nie …, lecz/a/ale/tylko”. Przerwa między częściami ma najwyżej 80 znaków w pierwszym wzorcu i 60 w pozostałych. |
+| Powtórzony początek | Dwa kolejne zdania zaczynają się tym samym słowem. |
+| Rzeczownik „abstrakcyjny” | Słowo, które może być rzeczownikiem lub odsłownikiem, a pierwsza podana przez Morfeusza forma podstawowa kończy się na -ość, -anie, -enie, -cja, -izm lub -cie. |
+| Słowo wieloznaczne | Więcej niż jedna para: forma podstawowa i część mowy. |
+
+#### 2.3. Wyniki, których brakowało w Raporcie 1
+
+**[PRÓBA]**
+
+| Wskaźnik | JAL | Biblia | Procedury | Umowa |
+|---|---|---|---|---|
+| Zdania według reguły | 306 | 288 | 166 | 474 |
+| Kontrasty (w tym w cudzysłowie) | 3 (2) | 3 (0) | 2 (0) | 6 (0) |
+| Powtórzone początki sąsiednich zdań | 24 | 34 | 0 | 8 |
+
+#### 2.4. Przykłady trafień i pomyłek
+
+Trafienie oznacza, że reguła znalazła to, czego szukała. **Nie oznacza, że fragment jest zły.** Przykłady oceniłem sam.
+
+**Zwroty szablonowe**
+
+- Trafienie: „zero telemetrii (…) jako kluczową cechę” (Umowa). Słowo jest użyte, choć uzasadnione.
+- Pomyłka: „odgrywa kluczową rolę” (JAL). To cytat podany jako przestroga.
+- Pomyłka: „jako przełomowych, wyjątkowych lub kluczowych bez podstaw” (JAL). Bez cudzysłowu, ale też przestroga.
+- Pomyłka: „wyszukiwanie po słowie kluczowym” (Biblia). To termin techniczny.
+
+**Kontrasty**
+
+- Trafienie: „To nie jest bonus, tylko opłacony czas” (Umowa). Różnica jest prawdziwa.
+- Trafienie: „Celem nie jest deklarowanie niemożliwości dekompilacji, lecz zwiększenie kosztu” (Umowa). Też uzasadnione.
+- Pomyłka: „PA nie ma do nich dostępu: kopię do analizy wydaje Magazynier, a PA kasuje ją po analizie” (Umowa). To dwie czynności, a nie kontrast.
+- Pomyłka: „Punkty, których jeszcze nie ma wyżej, a które zwykle wychodzą…” (Umowa). To zdanie podrzędne.
+
+Wśród 14 trafień nie znalazłem kontrastu, który uznałbym za sztuczny. To ocena jednej osoby, a dokładniej jednego modelu.
+
+**Wyliczenia trzyelementowe**
+
+- Trafienie: „postów, formatów i harmonogramów” (Biblia).
+- Trafienie: „jasność, kontrast i kolory” (Procedury). Trzy elementy wynikają z treści.
+- Pomyłka: „typ źródła, języki i modele, dane i metodę” (JAL). Reguła wycięła trójkę ze środka dłuższej listy.
+- Pomyłka: „fotografa, jego decyzje, styl i historię” (Biblia). To cztery elementy, ale „jego decyzje” ma dwa słowa.
+- Pominięcie: trójki z elementami kilkuwyrazowymi, np. „krótki opis, jasny cel i dobry przykład” (przykład ułożony przeze mnie).
+
+**Powtórzone początki**
+
+- Trafienie: „Nie buduj wszystkich zdań…” i „Nie wygładzaj tekstu…” (JAL). Zasady są celowo zapisane podobnie.
+- Trafienie: „PA to mózg, AI to jego paliwo.” i „PA ma własne wzorce i procedury.” (Umowa).
+- Pomyłka: „Jak kalibrować pewność?” i „Jak mierzyć użyteczność wskazań?” (JAL). To osobne punkty listy pytań.
+- Pomyłka: „[PRAWNIK] Zapis w regulaminie…” i „[PRAWNIK] Treść zgody…” (Umowa). Powtarza się etykieta, a nie styl.
+
+**Rzeczowniki „abstrakcyjne”**
+
+- Trafienia: „spójność”, „interpretacja”, „odpowiedzialność”.
+- Pomyłki: „aplikacja”, „urządzenie”, „wiadomość” mogą oznaczać konkretne rzeczy. „Imieniu” zostało odczytane jako forma słowa „imienie”, a nie „imię”.
+- Pominięcia: „autorstwo”, „rytm”, „ton”, bo mają inne końcówki.
+
+**Podział na zdania i słowa**
+
+- Trafienie: „Dostarczaj konkrety.” (JAL).
+- Pomyłka: „Interpretacje PA (np.” (Umowa). Kropka w skrócie zakończyła zdanie.
+- Pomyłka: „[D-030]” (Umowa) zostało uznane za zdanie z dwóch słów.
+- Pomyłka: `area_id` (JAL) zmieniło się w „areaid”, bo skrypt usuwa podkreślenia.
+
+**[INTERPRETACJA]** Reguły w tej postaci nadają się do szukania przypadków testowych, a nie do pokazywania uwag autorowi. Średniej długości zdania nie podaję jako wyniku, bo zniekształcają ją listy i skróty.
+
+### 3. Licencje konkretnych artefaktów
+
+#### 3.1. Co sprawdziłem
+
+| Artefakt | Biblioteka | Model lub słownik | Dane źródłowe | Status |
+|---|---|---|---|---|
+| **Morfeusz 2**, pakiet `morfeusz2` 1.99.16 | [FAKT] Program ma licencję BSD z dwiema klauzulami: potwierdzają to strona projektu i treść w pakiecie (`__copyright__`). Prawa ma IPI PAN | [FAKT] Słownik `pl.sgjp.sgjp-2026.11.16`: `dict_copyright()` zwraca tekst tej samej licencji | [FAKT] Licencja obejmuje dane fleksyjne w programie, a nie cały *Słownik gramatyczny języka polskiego*. Nie obejmuje też Morfeusza SIaT | Licencja ustalona. Sposób spełnienia obowiązków powinien potwierdzić prawnik |
+| **spaCy**, model `pl_core_news_sm` 3.8.0 | Licencji samej biblioteki nie sprawdzałem w tej rundzie | [FAKT] W pakiecie: `License: GNU GPL 3.0` i pełny tekst GPL | [FAKT] Pakiet podaje GPL 3.0 dla UD Polish PDB v2.8 i NKJP | Licencja modelu ustalona. Użycie obok zamkniętego programu: **wymaga weryfikacji prawnej** |
+| **Stanza**, polskie modele `stanfordnlp/stanza-pl` | [FAKT] Pakiet w conda-forge ma oznaczenie Apache-2.0 | [FAKT] Karta modeli podaje `apache-2.0`, bez dalszych wyjaśnień | [FAKT] UD Polish-PDB: CC BY-NC-SA 4.0. UD Polish-LFG: GPL 3.0 | **Wymaga weryfikacji prawnej** |
+| **HerBERT** `allegro/herbert-base-cased` | Przykład na karcie używa biblioteki Transformers, której licencji tu nie sprawdzałem | [FAKT] Karta modelu: CC BY 4.0 | [FAKT] Karta wymienia CCNet, NKJP, Open Subtitles, Wikipedię i Wolne Lektury, bez licencji poszczególnych zbiorów | Licencja modelu ustalona. Wpływ danych: **wymaga weryfikacji prawnej** |
+
+Źródła: [licencja Morfeusza](http://morfeusz.sgjp.pl/doc/license/), [pliki modelu spaCy](https://huggingface.co/spacy/pl_core_news_sm/tree/main), [karta modeli Stanzy](https://huggingface.co/stanfordnlp/stanza-pl), [UD Polish-PDB](https://universaldependencies.org/treebanks/pl_pdb), [UD Polish-LFG](https://universaldependencies.org/treebanks/pl_lfg), [karta HerBERT-a](https://huggingface.co/allegro/herbert-base-cased).
+
+#### 3.2. Morfeusz: obowiązki przy rozprowadzaniu
+
+- **[FAKT]** Licencja wymaga zachowania informacji o prawach autorskich, listy warunków i zastrzeżenia o braku gwarancji. Przy wersji binarnej muszą się one znaleźć w dokumentacji lub innych materiałach dołączonych do programu.
+- **[FAKT]** Zainstalowany pakiet nie zawiera osobnego pliku licencji. W metadanych jest tylko adres strony, a treść licencji można odczytać z samej biblioteki.
+- **[INTERPRETACJA]** Treść trzeba więc dołączyć samodzielnie, osobno dla programu i słownika, bo mają innych właścicieli praw.
+- **[FAKT]** Lista autorów słownika w pakiecie (7 osób) różni się od listy na stronie licencji (5 osób). **[PROPOZYCJA]** Użyć listy z rozprowadzanej wersji.
+
+#### 3.3. Dwie pułapki
+
+1. **Etykieta katalogu może być błędna.** **[FAKT]** Katalog conda-forge oznacza `pl_core_news_sm` 3.8.0 jako MIT, a pliki w tym samym pakiecie mówią GPL 3.0. Licencję trzeba czytać z pakietu, a nie z katalogu.
+2. **Źródła różnie opisują te same dane.** **[FAKT]** Model spaCy podaje dla UD Polish PDB v2.8 licencję GPL 3.0, a obecna strona zbioru CC BY-NC-SA 4.0. Nie ustaliłem, czy licencja zmieniła się między wersjami.
+
+#### 3.4. Stanza
+
+**[FAKT]** W [zgłoszeniu nr 1702](https://github.com/stanfordnlp/stanza/issues/1702) użytkownik zapytał o komercyjne użycie polskich modeli LFG. Współtwórca projektu odpowiedział, że licencja Apache jego zdaniem na to pozwala, ale kłopotliwe są dane: GPL-3 i wektory słów z licencją niekomercyjną. Zaznaczył, że nie jest prawnikiem. Według kopii strony z 2026-12-05 zgłoszenie było nadal otwarte.
+
+**[INTERPRETACJA]** Nie ma podstaw ani do zakazu, ani do zgody. Oznaczenie `apache-2.0` na karcie nie wyjaśnia wpływu danych.
+
+#### 3.5. Czego nie sprawdziłem
+
+- Pełnego drzewa zależności spaCy, Stanzy i Transformers.
+- Wersji i sum kontrolnych plików modeli Stanzy i HerBERT-a. Czytałem ich karty, a plików nie pobierałem.
+- Licencji polskich reguł LanguageToola osobno od rdzenia.
+
+### 4. Profil autora
+
+**[FAKT]** Liczby 5000 i 2000 słów pochodzą z badań, które sprawdzają, czy da się wskazać autora powieści. **[INTERPRETACJA]** Pomoc redakcyjna to inne pytanie: czy cechy tekstów jednej osoby są na tyle stałe, że odchylenie coś znaczy. **Nie podaję żadnego minimum.** Do czasu eksperymentu A10 powinno odpowiadać „brak podstaw do oceny”.
+
+#### Eksperyment **[PROPOZYCJA]**
+
+**Pytanie:** od jakiej ilości tekstu i dla których cech profil przestaje się istotnie zmieniać?
+
+1. **Materiał:** co najmniej trzy gatunki, np. posty, artykuły i wiadomości do klientów, od kilku autorów, za ich zgodą.
+2. **Oznaczenia:** tekst samodzielny, redagowany, tłumaczony, współtworzony z człowiekiem, współtworzony z AI, pochodzenie nieznane.
+3. **Wielkości próbek:** np. 250, 500, 1000, 2000 i 4000 słów. To punkty pomiaru, a nie kandydaci na próg. Zapisujemy też liczbę tekstów, bo jeden długi artykuł to nie to samo co wiele postów.
+4. **Losowanie:** dla każdej wielkości wiele losowych zestawów całych tekstów, żeby zobaczyć wpływ przypadku.
+5. **Cechy osobno:** długość zdań, długość akapitów, początki zdań, łączniki, interpunkcja, powtarzalność słownictwa. Bez jednej łącznej liczby.
+6. **Stabilność:** jak bardzo wartość cechy zmienia się między losowaniami.
+7. **Fałszywe odchylenia:** odsetek odłożonych tekstów tego samego autora i gatunku, które profil błędnie wskazuje jako odmienne.
+8. **Próba kontrolna:** te same pomiary dla innego gatunku tego samego autora. Pokażą, czy profil mierzy styl, czy gatunek.
+9. **Teksty mieszane:** redagowane, tłumaczone i współtworzone badamy osobno. Potem sprawdzamy, jak zmieniają profil po dołączeniu.
+10. **Czas:** jeśli są daty, budujemy profil z tekstów starszych i sprawdzamy na nowszych.
+
+Wynik może być różny dla każdej cechy. Dopuszczalny jest też wniosek, że danej cechy nie da się używać.
+
+### 5. Miejsce JAL — warianty
+
+JAL jako warstwa to: tekst i kontekst na wejściu, uwagi na wyjściu. Ta warstwa może wyglądać tak samo w każdym wariancie. Poniższe konsekwencje to **[INTERPRETACJA]**.
+
+| | A. Moduł w PA | B. Niezależna biblioteka lub usługa | C. Osobny komponent produktu |
+|---|---|---|---|
+| **Zależności** | Wspólne z PA; każda musi przejść kontrolę bibliotek PA | Własne; biblioteka wchodzi do programu, który jej używa, a usługa działa obok | Własne, z osobnym wydaniem |
+| **Dane** | Teksty i profil w bazie PA, pod jego zasadami | Najprościej, gdy JAL niczego nie przechowuje, a profil trzyma program wywołujący | Własna baza, zgody, eksport i usuwanie |
+| **Licencje** | Zasady PA bez wyjątków | Biblioteka: jak w PA. Usługa: ocena prawna osobnych procesów | Osobna ocena i osobne warunki dla klienta |
+| **Interfejs** | Wewnętrzny, najprostszy | Stały i wersjonowany, z kontrolą dostępu | Jak w B, a do tego własny ekran i logowanie |
+| **Utrzymanie** | Jedno wydanie; zmiana w JAL oznacza wydanie PA | Trzeba pilnować zgodności wersji | Najwięcej pracy: instalacja, aktualizacje, wsparcie |
+| **Główne ryzyko** | Rozszerzenie PA poza rdzeń opisany w Biblii | Budowa wspólnego interfejsu, zanim ktoś go potrzebuje | Koszt osobnego produktu bez sprawdzonej potrzeby |
+
+- **Rekomendacja [PROPOZYCJA]:** wariant B w postaci biblioteki, która niczego nie przechowuje. Nie zamyka drogi do A ani C.
+- **Decyzja właściciela:** brak. Do czasu decyzji obowiązuje obecny README.
+- **Dostęp:** żaden wariant nie daje Agentowi-SM automatycznego dostępu do JAL, profilu ani tekstów. Każde połączenie wymaga osobnej zgody właściciela.
+- **PA:** w każdym wariancie JAL nie powinien być elementem wymaganym do pracy PA.
+
+### 6. Model walidacji
+
+#### 6.1. Schemat oceny **[PROPOZYCJA]**
+
+Jeden wpis to ocena jednego fragmentu przez jedną osobę.
+
+| Pole | Wartości |
+|---|---|
+| Fragment | cytat i położenie w tekście |
+| Obszar | A1–A10, możliwe dwa |
+| Czy problem istnieje | tak / nie / nie da się ocenić |
+| Wpływ na czytelnika lub cel | brak / utrudnia / przeszkadza w osiągnięciu celu; krótki opis |
+| Czy uwaga JAL jest zasadna | tak / częściowo / nie |
+| Czy sugestia jest przydatna | tak / po zmianach / nie / brak sugestii |
+| Uzasadnienie | jedno lub dwa zdania |
+| Pewność oceniającego | niska / średnia / wysoka |
+| Rola | autor / recenzent |
+
+**Dane o tekście, osobno:** gatunek, cel, odbiorca, długość, redakcja, tłumaczenie i pochodzenie. Pochodzenie służy tylko do sprawdzenia, czy JAL nie traktuje gorzej pewnej grupy tekstów. Nie jest etykietą, którą JAL ma odgadnąć.
+
+#### 6.2. Przebieg
+
+1. Oceniający najpierw sam zaznacza problemy, bez podglądu uwag JAL. Dzięki temu widać też to, co JAL pominął.
+2. Potem ocenia uwagi JAL.
+3. Oceniający pracują niezależnie i nie znają pochodzenia tekstu.
+4. Pierwotnych ocen nie nadpisujemy po dyskusji. Uzgodnienie jest osobnym wpisem.
+
+#### 6.3. Zgodność i rozbieżności
+
+- Zgodność liczymy osobno dla obszarów, z poprawką na przypadek, np. współczynnikiem alfa Krippendorffa. Obok podajemy zwykły odsetek zgodnych ocen.
+- Mała zgodność może oznaczać niejasną instrukcję albo naprawdę sporny obszar. Najpierw trzeba poprawić instrukcję i powtórzyć ocenę.
+- Ocen autora i recenzenta nie uśredniamy.
+
+| Autor | Recenzent | Jak to czytać |
+|---|---|---|
+| widzi problem | widzi problem | mocna podstawa uwagi |
+| nie widzi | widzi | autor mógł przeoczyć problem albo tak pisze celowo; pytamy o powód |
+| widzi problem | nie widzi | ważna wskazówka o celu lub głosie autora |
+| nie widzi | nie widzi | uwaga JAL jest prawdopodobnie fałszywym alarmem |
+
+O zmianie tekstu decyduje autor. Jego odmowa nie dowodzi jednak, że uwaga była błędna, więc zapisujemy powód: „nietrafna”, „trafna, ale celowe” albo „trafna, ale nieistotna”.
+
+### 7. A6, A8 i łączenie uwag
+
+#### 7.1. Reguła dla A6 i A8 **[PROPOZYCJA]**
+
+- **A6:** tekst wyciąga wniosek, którego nie podpiera.
+- **A8:** czytelnik potrzebuje szczegółu, którego nie ma.
+
+1. Jeśli fragmenty się pokrywają i naprawia je **ta sama zmiana**, powstaje jedna uwaga.
+2. Obszar główny to A6, gdy w tekście jest wniosek. Bez wniosku główny jest A8. Drugi obszar zapisujemy jako dodatkowy.
+3. Jeśli potrzebne są **dwie różne zmiany**, zostają dwie uwagi, a każda wskazuje własny powód.
+4. Uwaga dostaje wyższą z dwóch wag, bez sumowania.
+
+Przykład ułożony przeze mnie: „Ta sesja zmieniła sposób myślenia o portrecie”. Jest wniosek i brakuje podstawy. Powstaje jedna uwaga: A6, dodatkowo A8. Pytanie do autora brzmi: „co się zmieniło i u kogo?”.
+
+#### 7.2. Kiedy brak konkretu jest problemem
+
+**Jest problemem,** gdy bez szczegółu czytelnik nie może:
+
+- zrozumieć twierdzenia lub sprawdzić, do czego się odnosi;
+- podjąć decyzji, do której tekst zachęca, np. nie zna zakresu lub terminu w ofercie;
+- wykonać instrukcji.
+
+**Tekst ma prawo pozostać ogólny,** gdy:
+
+- jest wstępem, a szczegóły są dalej;
+- to tekst nastrojowy, osobisty lub artystyczny;
+- opisuje zasadę, a nie przypadek;
+- pomija szczegół celowo, np. dla prywatności, lub zaznacza brak danych;
+- wynika to z formy, np. hasła lub krótkiego podpisu.
+
+Gdy cel tekstu jest nieznany, JAL powinien zadać pytanie zamiast pokazywać uwagę.
+
+#### 7.3. Liczba uwag **[PROPOZYCJA]**
+
+Zastępuje „najwyżej 5 uwag” z Raportu 1.
+
+- Raport może mieć zero uwag. Mówi wtedy: „nie znalazłem niczego wartego uwagi” i wymienia obszary, których nie sprawdził.
+- Powtórzenia jednego wzorca tworzą jedną uwagę z listą miejsc.
+- Uwagi o wysokiej wadze są zawsze widoczne, bez względu na liczbę.
+- Pozostałe można zwinąć, ale z podaną liczbą, np. „jeszcze 7 mniej ważnych”.
+- Kolejność: wpływ na czytelnika, potem pewność. Liczba wystąpień nie podnosi wagi sama z siebie.
+
+### 8. Co pozostaje poza JAL
+
+| Obszar | Granica | Zależność |
+|---|---|---|
+| Korekta gramatyczna, ortografia, interpunkcja | JAL nie szuka błędów i nie ogłasza, że tekst jest poprawny | Błędy mogą zaburzyć liczenie. JAL może zaznaczyć ograniczenie analizy |
+| Sprawdzanie faktów | JAL może wskazać twierdzenie bez podstaw **w tekście**. Nie mówi, czy jest prawdziwe | Osobna funkcja z dostępem do źródeł |
+| Prawdziwość obietnic | JAL ocenia tylko, czy obietnica jest konkretna i uzasadniona w tekście | Zapis w A7 o „prawdziwości obietnic” (dokument 03) wymaga decyzji, bo wykracza poza tę granicę |
+| Wykrywanie AI | Bez werdyktu, procentu i pośrednich sugestii w raporcie | Pochodzenie tylko jako dane do walidacji |
+| Zgodność z prawem i regulaminami | Poza zakresem | Człowiek lub osobna funkcja |
+| Przepisywanie i publikowanie | JAL nie zmienia tekstu i niczego nie publikuje | Decyzja autora |
+| Ocena autora | Bez wniosków o charakterze, wykształceniu czy emocjach | Profil opisuje wyłącznie teksty |
+
+**Reguła ogólna [PROPOZYCJA]:** jeśli uwaga wymaga wiedzy spoza tekstu, podanego kontekstu i profilu autora, to nie jest uwaga JAL.
+
+### 9. Podsumowanie
+
+#### 9.1. Pięć najważniejszych decyzji właściciela
+
+1. **Miejsce JAL:** wariant A, B czy C z punktu 5.
+2. **Pierwszy gatunek:** od jakich tekstów zaczynamy walidację.
+3. **Dane:** czy tekst może trafiać do zewnętrznego AI, na jakich zasadach i czy próbki profilu są przechowywane.
+4. **Granica A7:** czy usunąć z dokumentu 03 ocenę prawdziwości obietnic.
+5. **Licencje:** czy JAL podlega tym samym zasadom bibliotek co PA i kiedy włączyć prawnika.
+
+#### 9.2. Rekomendacje, które można przyjąć bez zmiany koncepcji
+
+- Oddzielić wykrycie wzorca od oceny, czy szkodzi.
+- Pomijać cytaty, a listy, etykiety i skróty traktować osobno.
+- Dopuścić raport bez uwag i nie ukrywać uwag o wysokiej wadze.
+- Łączyć powtórzenia oraz A6 z A8 według punktu 7.
+- Podawać, których obszarów nie sprawdzono i dlaczego.
+- Oceniać trafność i przydatność uwag, a pochodzenie traktować jako dane pomocnicze.
+- Zapisywać licencję każdego modelu i słownika na podstawie samego pakietu.
+- Do czasu eksperymentu odpowiadać w A10 „brak podstaw do oceny”.
+
+Przyjęcie tych punktów nadal wymaga zgody właściciela i zmian w dokumentach zgodnie z procedurą.
+
+#### 9.3. Twierdzenia, których dziś nie da się uzasadnić danymi
+
+- Że JAL poprawia teksty albo oszczędza czas autora.
+- Że dziesięć obszarów obejmuje najważniejsze problemy polskich tekstów i że są one od siebie niezależne.
+- Jak często JAL będzie się mylił w którymkolwiek obszarze.
+- Że zwroty z listy szkodzą czytelnikowi albo są typowe dla polskich tekstów AI.
+- Że AI klienta oceni A3 i A6–A8 trafnie i powtarzalnie.
+- Jakakolwiek minimalna długość tekstu lub wielkość próbki do profilu.
+- Że sugestie JAL zachowują głos autora.
+- Że wyniki z dokumentów technicznych przenoszą się na posty lub artykuły.
+
+#### 9.4. Minimalny eksperyment walidacyjny **[PROPOZYCJA]**
+
+**Pytanie:** czy ludzie zgadzają się, że uwagi z kilku obszarów są trafne i przydatne?
+
+1. **Teksty:** 20 tekstów jednego gatunku wybranego przez właściciela, za zgodą autorów, bez danych osobowych. Liczba wynika z nakładu pracy, a nie z obliczeń statystycznych.
+2. **Obszary:** A2 i A9, bo łatwo je znaleźć regułą, oraz A8, bo wymaga oceny znaczenia.
+3. **Reguły:** spisane i zamrożone przed oceną. Uwagi można przygotować ręcznie według tych reguł, więc nie trzeba pisać programu.
+4. **Oceniający:** dwie osoby niezależnie oraz autor tekstu.
+5. **Przebieg:** najpierw własne zaznaczenia, potem ocena uwag według schematu z punktu 6.
+6. **Kontrola:** między uwagami jest kilka celowo nietrafnych. Jeśli ludzie uznają je za równie dobre, ocena nie działa. Po zakończeniu trzeba im o tym powiedzieć.
+7. **Wynik:** dla każdego obszaru osobno: zgodność ocen, odsetek uwag nietrafnych, problemy pominięte i odsetek przydatnych sugestii, z liczbą przypadków.
+8. **Decyzja po teście:** poprawić instrukcję, rozwijać obszar albo go odłożyć. Test nie wyznacza progów i nie dowodzi skuteczności JAL w innych gatunkach.
+
+### 10. Źródła i ograniczenia
+
+- Odnośniki są przy twierdzeniach. Część stron czytałem w kopiach zapisanych wcześniej przez wyszukiwarkę, więc przed wydaniem trzeba je sprawdzić ponownie.
+- Pakiet Morfeusza pochodzi z PyPI. Pakiet modelu spaCy 3.8.0 pochodzi z conda-forge (SHA-256 `7c459f1d5a21cdccb2a49ac3eaf2096de8551d0ee7955a037d906e3de6496519`). Przeczytałem jego metadane i licencje, ale modelu nie uruchamiałem.
+- Skrypt próby był jednorazowy i nie trafił do repozytorium. Reguły w punkcie 2.2 pozwalają powtórzyć próbę, ale drobne różnice w zapisie mogą dać nieco inne liczby.
+- Nie jestem prawnikiem. Oceny licencji służą do przygotowania pytań dla prawnika.
